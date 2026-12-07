@@ -1,14 +1,17 @@
 package qa.github.test;
 
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import qa.github.pages.MainPage;
+import qa.webshop.TestBase;
 
 import static com.codeborne.selenide.Selenide.open;
 import static com.codeborne.selenide.Selenide.webdriver;
 import static com.codeborne.selenide.WebDriverConditions.url;
 
-public class GitHubWikiTest {
+public class GitHubWikiTest extends TestBase {
     @Test
+    @DisplayName("Проверка наличия примеров использования JUnit5")
     void softAssertionsWikiShouldMentionJUnit5Test() {
 
         open("https://github.com", MainPage.class)

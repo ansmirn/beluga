@@ -3,6 +3,7 @@ package qa.webshop.pages;
 import com.codeborne.selenide.SelenideElement;
 
 import static com.codeborne.selenide.Condition.text;
+import static com.codeborne.selenide.Condition.visible;
 import static com.codeborne.selenide.Selenide.$;
 
 public class WSLoginPage {
@@ -11,6 +12,7 @@ public class WSLoginPage {
     private final SelenideElement passwordInput = $("#Password");
     private final SelenideElement logInButton = $(".login-button");
     private final SelenideElement emailInHeader = $("div.header-links ul li");
+    private final SelenideElement errorMessage = $(".field-validation-error");
 
     public WSLoginPage openLoginPage() {
         loginLink.click();
@@ -29,6 +31,11 @@ public class WSLoginPage {
 
     public WSLoginPage clickLoginButton() {
         logInButton.click();
+        return this;
+    }
+
+    public WSLoginPage verifyValidationError() {
+        errorMessage.shouldBe(visible);
         return this;
     }
 

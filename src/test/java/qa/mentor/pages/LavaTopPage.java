@@ -8,7 +8,7 @@ import static com.codeborne.selenide.Selenide.$;
 import static com.codeborne.selenide.Selenide.$$;
 
 public class LavaTopPage {
-    private final SelenideElement currencyDropdown = $("span.ant-select-selection-wrap");
+    private final SelenideElement currencyDropdown = $("[data-at='BuyPanel/price/currency']");
     private final ElementsCollection currencyOptions = $$("[role='option']");
     private final SelenideElement price = $("h3[data-at='H3']");
 

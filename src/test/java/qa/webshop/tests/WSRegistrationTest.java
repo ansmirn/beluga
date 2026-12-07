@@ -2,12 +2,13 @@ package qa.webshop.tests;
 
 import net.datafaker.Faker;
 import org.junit.jupiter.api.Test;
+import qa.webshop.TestBase;
 import qa.webshop.pages.WSMainPage;
 
 import static com.codeborne.selenide.Selenide.open;
 import static qa.webshop.config.Config.WEB_SHOP_URL;
 
-public class WSRegistrationTest {
+public class WSRegistrationTest extends TestBase {
     private static final Faker faker = new Faker();
 
     @Test

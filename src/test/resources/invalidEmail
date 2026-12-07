@@ -1,0 +1,9 @@
+"taet,            невалидная почта",
+"test@,           пустой домен",
+"@mail.com,       пустой local-part",
+"test @mail.com,  пробел внутри",
+"test@mail,       нет TLD",
+"test@@mail.com,  двойной @",
+"test@.com,       точка сразу после @",
+"test@mail..com,  двойная точка в домене",
+".test@mail.com,  local-part начинается с точки"

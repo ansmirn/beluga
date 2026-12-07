@@ -20,3 +20,15 @@ dependencies {
 test {
     useJUnitPlatform()
 }
+
+tasks.register('positiveTest', Test) {
+    useJUnitPlatform {
+        includeTags 'positive'
+    }
+}
+
+tasks.register('negativeTest', Test) {
+    useJUnitPlatform {
+        includeTags 'negative'
+    }
+}

@@ -1,7 +1,9 @@
 package qa.webshop.tests;
 
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
+import qa.webshop.TestBase;
 import qa.webshop.pages.CartPage;
 import qa.webshop.pages.ProductPage;
 import qa.webshop.pages.WSMainPage;
@@ -10,7 +12,7 @@ import qa.webshop.steps.AuthSteps;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 
-public class CartTest {
+public class CartTest extends TestBase {
 
     private static final String ITEM_QUANTITY = "2";
 
@@ -24,6 +26,7 @@ public class CartTest {
     }
 
     @Test
+    @DisplayName("Добавление копьютера в корзину и проверка корзины")
     void addProductToCart_shouldShowCorrectQuantityAndSubtotal() {
         wsMainPage.hoverMenuItem("Computers")
                 .openDesktopsCategory().

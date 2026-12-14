@@ -1,6 +1,10 @@
 plugins {
     id 'java'
+    id  'io.qameta.allure' version '4.3.1'
 }
+
+def allureVersion = "2.35.6"
+
 
 group = 'org.example'
 version = '1.0-SNAPSHOT'
@@ -10,16 +14,26 @@ repositories {
 }
 
 dependencies {
+    testImplementation platform("io.qameta.allure:allure-bom:$allureVersion")
     testImplementation(
             "com.codeborne:selenide:7.19.1",
             "org.junit.jupiter:junit-jupiter:5.9.1",
-            "net.datafaker:datafaker:2.7.0"
+            "net.datafaker:datafaker:2.7.0",
+            "io.qameta.allure:allure-jupiter",
+            "io.qameta.allure:allure-selenide"
     )
 }
 
 test {
     useJUnitPlatform()
 }
+
+allure {
+    report {
+        singleFile = true
+    }
+}
+
 
 tasks.register('positiveTest', Test) {
     useJUnitPlatform {

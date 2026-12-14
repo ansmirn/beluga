@@ -1,7 +1,7 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class HomeWorkMath {
+public class BudgetCheck {
     static List<Double> prices = new ArrayList<>(List.of(12.2, 666.12, 122.23, 55.00, 990.99));
 
     public static void main(String[] args) {

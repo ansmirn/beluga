@@ -10,10 +10,21 @@ public class CartPage {
     private final SelenideElement productName = $(".product-name");
     private final SelenideElement productSubTotal = $(".product-subtotal");
     private final SelenideElement itemQuantity = $(".qty-input");
+    private final SelenideElement productUnitPrice = $(".product-unit-price");
 
     @Step("Получить количество товаров в корзине")
     public String getQuantity() {
         return itemQuantity.getAttribute("value");
+    }
+
+    @Step("Получить цену за штуку в корзине")
+    public String getUnitPrice() {
+        return productUnitPrice.getText();
+    }
+
+    @Step("Получить сумму товаров в корзине")
+    public String getSubtotal() {
+        return productSubTotal.getText();
     }
 
     @Step("Проверка наименования товаров в корзине")
@@ -22,11 +33,4 @@ public class CartPage {
         return this;
     }
 
-    @Step("Проверка суммы добавленных товаров в корзине")
-    public CartPage shouldHaveSubtotal(String itemQuantity, String itemPrice) {
-        productSubTotal.shouldHave(text(String.valueOf(
-                (Float.parseFloat(itemQuantity)) * (Float.parseFloat(itemPrice)))));
-        return this;
-
-    }
 }

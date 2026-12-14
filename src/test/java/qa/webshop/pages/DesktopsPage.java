@@ -9,8 +9,8 @@ public class DesktopsPage {
     private final SelenideElement cheapComputer = $("[href='/build-your-cheap-own-computer']");
 
     @Step("Выбрать компьютер для ручной сборки")
-    public ProductPage openCheapComputer() {
+    public CheapComputerPage openCheapComputer() {
         cheapComputer.click();
-        return new ProductPage();
+        return new CheapComputerPage();
     }
 }

@@ -1,23 +1,18 @@
 package qa.github.pages;
 
 import com.codeborne.selenide.SelenideElement;
+import io.qameta.allure.Step;
 
 import static com.codeborne.selenide.Condition.text;
 import static com.codeborne.selenide.Selenide.$;
 
 public class SelenideWikiTab {
     private final SelenideElement softAssertionsLink = $("[href='/selenide/selenide/wiki/SoftAssertions']");
-    private final SelenideElement pageContent = $(".markdown-body");
 
-    public SelenideWikiTab goToPagesSoftAssertions() {
+
+    @Step("Нажать на пункт Soft Assertions")
+    public SoftAssertionsPages goToPagesSoftAssertions() {
         softAssertionsLink.click();
-        return this;
+        return new SoftAssertionsPages();
     }
-
-    public SelenideWikiTab checkText(String expectedText) {
-        pageContent.shouldHave(text(expectedText));
-        return this;
-    }
-
-
 }

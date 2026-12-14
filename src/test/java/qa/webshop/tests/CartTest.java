@@ -1,5 +1,6 @@
 package qa.webshop.tests;
 
+import io.qameta.allure.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -21,12 +22,15 @@ public class CartTest extends TestBase {
     private final ProductPage productPage = new ProductPage();
 
     @BeforeEach
+    @Description("Регистрация нового пользователя")
     void registerNewUser() {
         authSteps.registrationNewUser();
     }
 
-    @Test
-    @DisplayName("Добавление копьютера в корзину и проверка корзины")
+    @Test@Severity(SeverityLevel.CRITICAL)
+    @Owner("Andrey")
+    @Link(name = "TASK-122", url = "https://tms.by")
+    @DisplayName("Добавление копьютера в корзину и проверка суммы и колчиества товара в корзине")
     void addProductToCart_shouldShowCorrectQuantityAndSubtotal() {
         wsMainPage.hoverMenuItem("Computers")
                 .openDesktopsCategory().

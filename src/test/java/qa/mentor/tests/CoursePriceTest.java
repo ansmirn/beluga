@@ -1,6 +1,10 @@
 package qa.mentor.tests;
 
 import com.codeborne.selenide.Configuration;
+import io.qameta.allure.Link;
+import io.qameta.allure.Owner;
+import io.qameta.allure.Severity;
+import io.qameta.allure.SeverityLevel;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
@@ -18,8 +22,9 @@ public class CoursePriceTest extends TestBase {
         Configuration.timeout = 6000; // таймаут прогрузки элементов
     }
 
-
-    @Test
+    @Test@Severity(SeverityLevel.NORMAL)
+    @Owner("Andrey")
+    @Link(name = "TASK-121", url = "https://tms.by")
     @DisplayName("Проверка цены курса ментора")
     void studyPriceShouldBe47000Test() {
         open("https://ya.ru/", SearchPage.class)

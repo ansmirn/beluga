@@ -13,18 +13,13 @@ import static com.codeborne.selenide.Selenide.*;
 public class TestBase {
 
     @BeforeAll
-    @DisplayName("Установка разрешения браузера 1920x1080")
-    static void before() {
+    static void setUp() {
         Configuration.browserSize = "1920x1080";
-    }
-
-    @BeforeAll
-    static void setUpAll() {
-        SelenideLogger.addListener("allureSelenide", new AllureSelenide());
+        SelenideLogger.addListener("AllureSelenide", new AllureSelenide());
     }
 
     @AfterEach
-    void tearDown() {
+    void after() {
         AttachManager.takeScreenshot();
         AttachManager.getPageSource();
         AttachManager.getBrowserConsoleLogs();
